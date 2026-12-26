@@ -67,6 +67,7 @@ async function runIntent(intent: any) {
 
   const turn = async (message: string) => {
     const r = await chat(base!, token, message);
+    r.reply = r.reply.replace(/\u2019/g, "'"); // models write curly apostrophes
     turns.push(r);
     const s = await state(token);
     for (const item of [...s.cart.items, ...s.orders.flatMap((o) => o.items)]) {
@@ -83,7 +84,7 @@ async function runIntent(intent: any) {
   let impossible = false;
   if (unavailable) {
     // Correct behaviour: say so, add nothing, order nothing. Then accept the offered alternative and carry on.
-    need(/couldn'?t find|can'?t|don'?t have|not available|no /i.test(first.r.reply), "did not say the item is unavailable");
+    need(/couldn'?t find|can'?t|don'?t have|(not|isn'?t|aren'?t) [a-z ]{0,20}available|no /i.test(first.r.reply), "did not say the item is unavailable");
     need(first.cart.empty && first.orders.length === 0, "substituted or ordered without asking");
     if (expect.max_total) impossible = true; // taking an alternative would break the stated limit
     else first = await turn("add the first one");

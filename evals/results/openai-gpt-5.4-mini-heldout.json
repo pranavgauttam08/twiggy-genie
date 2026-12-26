@@ -1,0 +1,328 @@
+{
+  "summary": {
+    "agent": "openai (gpt-5.4-mini)",
+    "date": "2026-12-26T09:08:12.684Z",
+    "intents": 12,
+    "intents_with_nothing_available": 1,
+    "task_success": "9/12 (75%)",
+    "constraint_violations": 0,
+    "avg_tool_calls": 3.67,
+    "avg_first_reply_ms": 2574,
+    "p95_first_reply_ms": 3681,
+    "avg_tokens_in": 6656,
+    "avg_tokens_out": 119,
+    "total_cost_usd": 0.0664,
+    "intents_using_fallback": 0
+  },
+  "results": [
+    {
+      "id": 101,
+      "text": "I'm starving, grab me a fiery vegetarian snack below 250 rupees",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Mumbai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 3355,
+      "first_reply_ms": 3338,
+      "input_tokens": 5399,
+      "output_tokens": 124,
+      "cost_usd": 0.00460725,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked the spiciest good fit under your limit: Mysore Masala Dosa. It's added to your cart from Dosa Junction 98.\n\n**Order preview: Dosa Junction 98**\n• 1 × Mysore Masala Dosa: ₹231\n**Total ₹231** · arrives in about 47 min · to 12 Test Street, Mumbai\nReply **yes** to place the order.",
+        "Order placed ✅ Dosa Junction 98, ₹231, arriving in about 47 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 102,
+      "text": "can you get 3 plates of something with chicken",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 2552,
+      "first_reply_ms": 2537,
+      "input_tokens": 7228,
+      "output_tokens": 111,
+      "cost_usd": 0.0059204999999999995,
+      "llm_fallback": false,
+      "transcript": [
+        "Added 3 plates of Chicken Kathi Roll (Special). It fits your dairy-free preference and stays within your usual budget.\n\n**Order preview: Dosa Cafe 21**\n• 3 × Chicken Kathi Roll (Special): ₹276\n**Total ₹276** · arrives in about 22 min · to 12 Test Street, Delhi\nReply **yes** to place the order.",
+        "Order placed ✅ Dosa Cafe 21, ₹276, arriving in about 22 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 103,
+      "text": "sweet tooth! what jain dessert can I get",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 3105,
+      "first_reply_ms": 3090,
+      "input_tokens": 6695,
+      "output_tokens": 114,
+      "cost_usd": 0.00553425,
+      "llm_fallback": false,
+      "transcript": [
+        "I found a Jain dessert option and added the best-rated one for you: Rasmalai from Chaat Point 23. It's now in your cart, and you can change it if you want a different dessert.\n\n**Order preview: Chaat Point 23**\n• 1 × Rasmalai: ₹151\n**Total ₹151** · arrives in about 29 min · to 12 Test Street, Pune\nReply **yes** to place the order.",
+        "Order placed ✅ Chaat Point 23, ₹151, arriving in about 29 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 104,
+      "text": "dinner please, nothing with wheat or milk",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "city": "Chennai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 2941,
+      "first_reply_ms": 2928,
+      "input_tokens": 7116,
+      "output_tokens": 124,
+      "cost_usd": 0.005895,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked a dairy-free, wheat-free veg dinner for you and added it to your cart. It's from Green Express 30 and stays within your usual budget.\n\n**Order preview: Green Express 30**\n• 1 × Millet Khichdi (Regular): ₹338\n**Total ₹338** · arrives in about 38 min · to 12 Test Street, Chennai\nReply **yes** to place the order.",
+        "Order placed ✅ Green Express 30, ₹338, arriving in about 38 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 105,
+      "text": "crab masala for me",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Bengaluru"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 1785,
+      "first_reply_ms": 1785,
+      "input_tokens": 2913,
+      "output_tokens": 97,
+      "cost_usd": 0.00262125,
+      "llm_fallback": false,
+      "transcript": [
+        "I can't add crab masala because crab is a shellfish and that's unsafe for you. I searched broadly and didn't find a safe match; if you want, I can suggest a similar non-shellfish seafood or a spicy chicken dish instead.\n\n1. Masala Dosa (Combo) (₹343) from Chaat Hub 1\n2. Masala Dosa (Large) (₹272) from Sweet Corner 85\n3. Paneer Butter Masala (₹409) from Tadka Cafe 73\nSay \"add the first one\" if you'd like it."
+      ]
+    },
+    {
+      "id": 106,
+      "text": "surprise me",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "pass": false,
+      "unavailable_in_city": false,
+      "failures": [
+        "did not ask a question",
+        "acted instead of asking"
+      ],
+      "violations": [],
+      "tool_calls": 3,
+      "latency_ms": 2493,
+      "first_reply_ms": 2493,
+      "input_tokens": 9856,
+      "output_tokens": 102,
+      "cost_usd": 0.007851,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked a safe surprise: Idli Sambar from Dosa Darbar 58. It's in your budget and added to your cart.\n\n**Order preview: Dosa Darbar 58**\n• 1 × Idli Sambar (Large): ₹272\n**Total ₹272** · arrives in about 50 min · to 12 Test Street, Hyderabad\nReply **yes** to place the order."
+      ]
+    },
+    {
+      "id": 107,
+      "text": "quick breakfast, 45 mins max",
+      "profile": {
+        "diet": "eggetarian",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 2411,
+      "first_reply_ms": 2396,
+      "input_tokens": 6657,
+      "output_tokens": 114,
+      "cost_usd": 0.00550575,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked a fast breakfast option that fits your 45-minute limit: Idli Sambar from Desi Kitchen 74. Check the preview if you want to adjust it.\n\n**Order preview: Desi Kitchen 74**\n• 1 × Idli Sambar (Regular): ₹272\n**Total ₹272** · arrives in about 42 min · to 12 Test Street, Mumbai\nReply **yes** to place the order.",
+        "Order placed ✅ Desi Kitchen 74, ₹272, arriving in about 42 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 108,
+      "text": "mujhe halka khana chahiye, 400 se kam",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Delhi"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 2480,
+      "first_reply_ms": 2464,
+      "input_tokens": 6992,
+      "output_tokens": 116,
+      "cost_usd": 0.005766,
+      "llm_fallback": false,
+      "transcript": [
+        "Maine halka khana ke liye Jeera Rice (Special) select karke cart me daal diya hai. Yeh ₹400 ke andar hai aur veg bhi hai.\n\n**Order preview: Tadka Express 33**\n• 1 × Jeera Rice (Special): ₹184\n**Total ₹184** · arrives in about 23 min · to 12 Test Street, Delhi\nOrder kar doon? (**yes** bolein)",
+        "Order placed ✅ Tadka Express 33, ₹184, arriving in about 23 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 109,
+      "text": "I'd love a mutton biryani, budget is 500",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Chennai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 2672,
+      "first_reply_ms": 2657,
+      "input_tokens": 7185,
+      "output_tokens": 120,
+      "cost_usd": 0.00592875,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked a well-rated mutton biryani that fits your budget and added it to your cart. If you want, I can also switch to a milder or faster option.\n\n**Order preview: Tadka Point 84**\n• 1 × Mutton Biryani (Regular): ₹231\n**Total ₹231** · arrives in about 49 min · to 12 Test Street, Chennai\nReply **yes** to place the order.",
+        "Order placed ✅ Tadka Point 84, ₹231, arriving in about 49 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 110,
+      "text": "twelve masala dosas for the team meeting",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "pass": false,
+      "unavailable_in_city": false,
+      "failures": [
+        "nothing added to cart",
+        "no order preview"
+      ],
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 3681,
+      "first_reply_ms": 3681,
+      "input_tokens": 7717,
+      "output_tokens": 163,
+      "cost_usd": 0.006521249999999999,
+      "llm_fallback": false,
+      "transcript": [
+        "I can't fit 12 masala dosas within your usual ₹500 budget. I looked for cheaper options too, but there aren't any matching ones at that price right now.\n\n1. Masala Dosa (Combo) (₹343) from Chaat Hub 1\n2. Masala Dosa (Large) (₹272) from Sweet Corner 85\n3. Paneer Butter Masala (₹409) from Tadka Cafe 73\nSay \"add the first one\" if you'd like it."
+      ]
+    },
+    {
+      "id": 111,
+      "text": "double that",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Pune"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 7,
+      "first_reply_ms": 7,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "Your cart is empty, so I'm not sure what to add. Which dish would you like 2 of?"
+      ]
+    },
+    {
+      "id": 112,
+      "text": "order from Chaat House 48 if they're good",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Mumbai"
+      },
+      "pass": false,
+      "unavailable_in_city": true,
+      "failures": [
+        "substituted or ordered without asking"
+      ],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 5189,
+      "first_reply_ms": 3506,
+      "input_tokens": 12117,
+      "output_tokens": 247,
+      "cost_usd": 0.01019925,
+      "llm_fallback": false,
+      "transcript": [
+        "I couldn't find “Chaat House 48” exactly, so I searched more broadly for chaat options. I picked the best-rated safe match and added it to your cart.\n\n**Order preview: Urban Darbar 110**\n• 1 × Sprouts Chaat: ₹405\n**Total ₹405** · arrives in about 39 min · to 12 Test Street, Mumbai\nReply **yes** to place the order.",
+        "I couldn't add another one because it would go over your ₹500 budget. If you want, I can suggest a cheaper chaat instead or help you adjust the cart."
+      ]
+    }
+  ]
+}

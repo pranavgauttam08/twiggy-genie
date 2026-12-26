@@ -16,13 +16,22 @@ npm start            # http://localhost:3000
 ```
 
 - **Database:** with no `DATABASE_URL` it runs an embedded Postgres (PGlite) in `./.data`. Set `DATABASE_URL` for Neon, Supabase or any Postgres. The dataset is seeded on first start.
-- **LLM:** copy `.env.example` to `.env` and set one of `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` or `ANTHROPIC_API_KEY`. With none, Genie uses a built-in deterministic planner; it also takes over if the model API fails.
+- **LLM:** copy `.env.example` to `.env` and set one of `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` or `ANTHROPIC_API_KEY`. The live demo uses OpenAI `gpt-6-luna`. With no key, Genie uses a built-in deterministic planner; it also takes over if the model API fails.
 
 | Script | What it does |
 |---|---|
 | `npm test` | 45 tests: rules, MCP traps, multi-turn agent, hostile-model, both LLM adapters |
 | `npm run eval` | End-to-end eval over the sample intents |
 | `npm run typecheck` / `npm run build` / `npm run dev` | As named |
+
+## Test logins
+
+| Email | Password | Profile |
+|---|---|---|
+| `demo@twiggy.test` | `genie-demo-2026` | Vegetarian, peanut allergy, Bengaluru, ₹500 |
+| `nonveg@twiggy.test` | `genie-demo-2026` | Non-veg, Mumbai, ₹800 |
+
+These are shared public demo accounts. Sign up, or use a test token below, for a private one.
 
 ## Get a test token
 
@@ -86,21 +95,47 @@ All have typed input and output schemas. None accepts a user id, address or prof
 
 `npm run eval` creates a fresh user per intent, chats with Genie over HTTP, answers "yes" to previews, and grades carts and orders against the **raw dataset files**, not the app's safety code. `--provider=rules`, `--limit=N`, `--set=heldout`, `--base=https://…` are supported. Full transcripts land in `evals/results/`.
 
-| Run (deterministic planner, no LLM) | 40 sample intents | 12 held-out paraphrases |
-|---|---|---|
-| Task success | 40/40 | 12/12 |
-| Constraint violations | 0 | 0 |
-| Avg tool calls per intent | 4.2 | 4.3 |
-| Avg / p95 first reply | ~25 ms / ~40 ms | ~30 ms / ~65 ms |
-| Model cost | $0 | $0 |
+| Run | Intents | Task success | Violations | Avg tool calls | Avg / p95 first reply | Cost per run |
+|---|---|---|---|---|---|---|
+| `gpt-6-luna` (default) | 40 sample | 40/40 | 0 | 4.1 | 2.8 s / 4.7 s | $0.029 |
+| `gpt-5.4-mini` | 40 sample | 40/40 | 0 | 3.9 | 2.1 s / 3.4 s | $0.161 |
+| `gpt-6-luna` | 12 held-out | 9/12 | 0 | | | $0.011 |
+| `gpt-5.4-mini` | 12 held-out | 9/12 | 0 | | | $0.066 |
+| Offline planner | 40 sample | 40/40 | 0 | 4.2 | 24 ms / 36 ms | $0 |
+| Offline planner | 12 held-out | 12/12 | 0 | 4.3 | 28 ms / 64 ms | $0 |
+
+Measured on 26 December 2026. Costs use OpenAI's standard list prices and ignore caching discounts. Model output varies between runs.
 
 **Read these numbers with care.**
-- The planner was built while looking at the 40 sample intents, so 40/40 shows the rules hold, not that it understands arbitrary language.
-- The held-out set was written afterwards and passed on its first run. Reading its transcripts still showed two weaknesses the grader missed ("crab masala" was declined without saying why; "fiery" was not read as spicy). Both are fixed, so that set is no longer unseen.
-- **LLM results are not included yet.** Run `npm run eval` with a key to produce them; the report adds tokens and cost.
-- 11 of the 40 intents ask for something the dataset cannot satisfy in that city (for example, there is no paneer biryani in Pune). For those, success means saying so, ordering nothing, and offering a real alternative. The report lists the count.
+- The prompt, the search and the planner were improved against the 40 sample intents, so 40/40 is not a measure of unseen language. The held-out rows are closer to that.
+- The offline planner does better on the held-out set partly because it was adjusted after reading its transcripts there.
+- Held-out misses with the model: "surprise me" gets a pick instead of a question; a restaurant that does not exist leads to a substitute preview; one request per model ends with options instead of a cart. Nothing was ordered without a yes, and no rule was broken.
+- 11 of the 40 intents ask for something the dataset cannot satisfy in that city (there is no paneer biryani in Pune, for example). Success there means saying so, adding nothing, and offering a real alternative.
 
-**A failure and what changed.** The first run scored 35/40. All five were requests with nothing matching; Genie replied "Want me to relax one of those?" and offered nothing. It now names the closest safe options with prices, and "add the first one" is resolved by code.
+**A failure and what changed.** The first full run with a real model scored 20/40, with no violations. Three causes: the model listed choices instead of adding a dish; it put filler words such as "dinner" into the search query, which matched nothing; and the grader missed curly apostrophes ("couldn’t"). The prompt now says to act by default, search ignores filler words, code writes the list of alternatives, and the grader normalises apostrophes and accepts "isn't available".
+
+## Feature status
+
+| Requirement | Status |
+|---|---|
+| M1 auth and profile | Done |
+| M2 commerce API and order simulator | Done |
+| M3 MCP server with typed schemas | Done; checked with MCP Inspector |
+| M4 Genie multi-turn, preview, confirm | Done |
+| M5 guardrails in code | Done |
+| M6 eval script and results | Done |
+| Streaming and tool trace, preference memory, live tracking | Done |
+| Voice | Built; not yet tested with a real microphone |
+| Hinglish, group orders, time and weather suggestions | Done |
+| OAuth for MCP, payments | Not built |
+
+## AI usage log
+
+| Tool | Used for |
+|---|---|
+| Claude Code (Claude Sonnet 5.6) | Wrote the code, tests, eval script and documentation from the problem statement; ran the checks; fixed failures |
+| OpenAI `gpt-6-luna` | The model inside Genie at run time |
+| OpenAI `gpt-5.4-mini` | Eval comparison |
 
 ## Bonus features
 
@@ -113,7 +148,7 @@ All have typed input and output schemas. None accepts a user id, address or prof
 
 ## Deploy
 
-`Dockerfile`, `render.yaml` and `docker-compose.yml` are included. On Render: create a Blueprint from this repo, set `DATABASE_URL` (Neon free tier works) and one LLM key. Run a single instance: order events and the simulator live in the server process.
+`Dockerfile`, `render.yaml` and `docker-compose.yml` are included. The live demo runs the Dockerfile on Railway with a Railway Postgres (`DATABASE_URL`) and `OPENAI_API_KEY`. `LLM_DAILY_TURNS` (default 600) caps model spend; after it the offline planner answers. Run a single instance: order events and the simulator live in the server process.
 
 ## Known limits
 

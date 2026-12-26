@@ -97,7 +97,9 @@ export async function search(q: Queryable, profile: Profile, f: SearchFilters) {
       )
     : [];
 
-  const tokens = (f.query ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(stem);
+  // Assistants often put the whole request in the query. Meal times and diet words are not dish names.
+  const FILLER = /^(a|an|the|some|me|for|with|food|meal|lunch|dinner|snack|something|anything|dish|option|veg|vegetarian|jain|under|please)$/;
+  const tokens = (f.query ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(stem).filter((t) => !FILLER.test(t));
   const chinese = f.category === "chinese" || f.cuisine?.toLowerCase() === "chinese";
   const category: Category | undefined = chinese ? "chinese" : f.category;
 

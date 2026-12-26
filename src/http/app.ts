@@ -12,6 +12,7 @@ import { DomainError } from "../domain/errors.ts";
 import { subscribe } from "../domain/events.ts";
 import { createGroup, groupAdd, groupMenu } from "../domain/groups.ts";
 import { getUsual } from "../domain/memory.ts";
+import { config } from "../config.ts";
 import { cancelOrder, listOrders, placeOrder, previewOrder, trackOrder } from "../domain/orders.ts";
 import { suggestions } from "../domain/suggest.ts";
 import { bearer, mcpHandler } from "../mcp/http.ts";
@@ -195,7 +196,13 @@ export function createApp(db: Db, llm: LlmProvider | null, selfUrl: () => string
 
   // Genie chat
   const busy = new Set<string>();
-  api.post("/chat", auth, rateLimit(120, 60_000), async (req, res) => {
+  const spent = { day: "", turns: 0 };
+  const modelFor = () => {
+    const day = new Date().toISOString().slice(0, 10);
+    if (spent.day !== day) Object.assign(spent, { day, turns: 0 });
+    return ++spent.turns > config.llmDailyTurns ? null : deps.llm;
+  };
+  api.post("/chat", auth, rateLimit(config.chatPerMinute, 60_000), async (req, res) => {
     const b = z.object({ message: z.string().trim().min(1).max(1000), chat_id: z.string().max(60).default("default") }).parse(req.body);
     const userId = uid(req);
     const key = `${userId}:${b.chat_id}`;
@@ -206,7 +213,7 @@ export function createApp(db: Db, llm: LlmProvider | null, selfUrl: () => string
     try {
       const [row] = await db.query<{ state: ChatState }>("SELECT state FROM chat_sessions WHERE user_id=$1 AND id=$2", [userId, b.chat_id]);
       const state = row?.state ?? newState();
-      await runTurn(deps, userId, (req as Authed).token, b.message, state, send);
+      await runTurn({ ...deps, llm: modelFor() }, userId, (req as Authed).token, b.message, state, send);
       await db.query(
         `INSERT INTO chat_sessions (user_id,id,state) VALUES ($1,$2,$3)
          ON CONFLICT (user_id,id) DO UPDATE SET state=$3, updated_at=now()`,

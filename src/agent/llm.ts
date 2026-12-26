@@ -83,12 +83,17 @@ function anthropicProvider(model: string): LlmProvider {
   };
 }
 
-/** Gemini, Groq and OpenRouter all expose the OpenAI chat-completions protocol. */
-function openAiCompatible(name: string, baseUrl: string, apiKey: string, model: string): LlmProvider {
+const OPENAI_PRICES: Record<string, { input: number; output: number }> = {
+  "gpt-5.4-mini": { input: 0.75, output: 4.5 },
+  "gpt-6-luna": { input: 0.1, output: 0.5 },
+};
+
+/** OpenAI, Gemini, Groq and OpenRouter all expose the OpenAI chat-completions protocol. */
+function openAiCompatible(name: string, baseUrl: string, apiKey: string, model: string, price = { input: 0, output: 0 }): LlmProvider {
   return {
     name,
     model,
-    price: override({ input: 0, output: 0 }),
+    price: override(price),
     async complete(req) {
       const url = `${process.env.LLM_BASE_URL || baseUrl}/chat/completions`;
       const messages: any[] = [{ role: "system", content: req.system }];
@@ -104,7 +109,10 @@ function openAiCompatible(name: string, baseUrl: string, apiKey: string, model: 
         tools: req.tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.schema } })),
         stream: true,
         stream_options: { include_usage: true },
-        temperature: 0.2,
+        // OpenAI's reasoning models reject a temperature setting.
+        ...(name === "openai" ? {} : { temperature: 0.2 }),
+        // gpt-6 models only accept function tools on this endpoint with reasoning switched off.
+        ...(name === "openai" && model.startsWith("gpt-6") ? { reasoning_effort: "none" } : {}),
       });
       let res: Response;
       for (let attempt = 0; ; attempt++) {
@@ -173,10 +181,14 @@ function openAiCompatible(name: string, baseUrl: string, apiKey: string, model: 
 export function llmFromEnv(): LlmProvider | null {
   const env = process.env;
   const provider = env.LLM_PROVIDER
-    || (env.ANTHROPIC_API_KEY ? "anthropic" : env.GEMINI_API_KEY ? "gemini" : env.GROQ_API_KEY ? "groq" : env.OPENROUTER_API_KEY ? "openrouter" : "rules");
+    || (env.OPENAI_API_KEY ? "openai" : env.ANTHROPIC_API_KEY ? "anthropic" : env.GEMINI_API_KEY ? "gemini" : env.GROQ_API_KEY ? "groq" : env.OPENROUTER_API_KEY ? "openrouter" : "rules");
   switch (provider) {
     case "anthropic":
       return anthropicProvider(env.LLM_MODEL || "claude-opus-5-6");
+    case "openai": {
+      const model = env.LLM_MODEL || "gpt-6-luna";
+      return openAiCompatible("openai", "https://api.openai.com/v1", env.OPENAI_API_KEY ?? "", model, OPENAI_PRICES[model]);
+    }
     case "gemini":
       return openAiCompatible("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", env.GEMINI_API_KEY ?? "", env.LLM_MODEL || "gemini-flash-latest");
     case "groq":
