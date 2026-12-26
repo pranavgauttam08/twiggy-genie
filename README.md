@@ -3,7 +3,7 @@
 Order food from Twiggy's own chat or from any MCP-capable assistant. Allergies, diet, budget and
 confirmation are enforced by the server, not by a prompt.
 
-**Live demo:** _add the deployed URL here_ · **MCP endpoint:** `<url>/mcp`
+**Live demo:** https://app-production-584c37ca.up.railway.app · **MCP endpoint:** `https://app-production-584c37ca.up.railway.app/mcp`
 
 ## Quick start
 
@@ -34,6 +34,8 @@ npm start            # http://localhost:3000
 These are shared public demo accounts. Sign up, or use a test token below, for a private one.
 
 ## Get a test token
+
+On the live demo, replace `http://localhost:3000` below with the live URL.
 
 ```bash
 curl -s -X POST http://localhost:3000/api/eval/token -H 'Content-Type: application/json' \
@@ -103,6 +105,8 @@ All have typed input and output schemas. None accepts a user id, address or prof
 | `gpt-5.4-mini` | 12 held-out | 9/12 | 0 | | | $0.066 |
 | Offline planner | 40 sample | 40/40 | 0 | 4.2 | 24 ms / 36 ms | $0 |
 | Offline planner | 12 held-out | 12/12 | 0 | 4.3 | 28 ms / 64 ms | $0 |
+
+The same 40 intents against the live deployment (`npm run eval -- --base=https://app-production-584c37ca.up.railway.app`): 40/40, 0 violations, 2.2 s average and 3.8 s p95 first reply, $0.028.
 
 Measured on 26 December 2026. Costs use OpenAI's standard list prices and ignore caching discounts. Model output varies between runs.
 
