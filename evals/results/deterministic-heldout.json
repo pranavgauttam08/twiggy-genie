@@ -1,0 +1,323 @@
+{
+  "summary": {
+    "agent": "deterministic planner (no LLM)",
+    "date": "2026-12-26T08:11:13.569Z",
+    "intents": 12,
+    "intents_with_nothing_available": 1,
+    "task_success": "12/12 (100%)",
+    "constraint_violations": 0,
+    "avg_tool_calls": 4.25,
+    "avg_first_reply_ms": 28,
+    "p95_first_reply_ms": 64,
+    "avg_tokens_in": 0,
+    "avg_tokens_out": 0,
+    "total_cost_usd": 0,
+    "intents_using_fallback": 0
+  },
+  "results": [
+    {
+      "id": 101,
+      "text": "I'm starving, grab me a fiery vegetarian snack below 250 rupees",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Mumbai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 77,
+      "first_reply_ms": 64,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked Chilli Paneer from Chaat Darbar 92.\n\n**Order preview: Chaat Darbar 92**\n• 1 × Chilli Paneer: ₹228\n**Total ₹228** · arrives in about 25 min · to 12 Test Street, Mumbai\nReply **yes** to place the order.",
+        "Order placed ✅ Chaat Darbar 92, ₹228, arriving in about 25 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 102,
+      "text": "can you get 3 plates of something with chicken",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 42,
+      "first_reply_ms": 34,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked Chicken Kathi Roll (Special) from Dosa Cafe 21.\n\n**Order preview: Dosa Cafe 21**\n• 3 × Chicken Kathi Roll (Special): ₹276\n**Total ₹276** · arrives in about 22 min · to 12 Test Street, Delhi\nReply **yes** to place the order.",
+        "Order placed ✅ Dosa Cafe 21, ₹276, arriving in about 22 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 103,
+      "text": "sweet tooth! what jain dessert can I get",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 37,
+      "first_reply_ms": 28,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked Rasmalai from Chaat Point 23.\n\n**Order preview: Chaat Point 23**\n• 1 × Rasmalai: ₹126\n**Total ₹126** · arrives in about 49 min · to 12 Test Street, Pune\nReply **yes** to place the order.",
+        "Order placed ✅ Chaat Point 23, ₹126, arriving in about 49 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 104,
+      "text": "dinner please, nothing with wheat or milk",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "city": "Chennai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 37,
+      "first_reply_ms": 29,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked Masala Dosa (Large) from Masala Junction 18.\n\n**Order preview: Masala Junction 18**\n• 1 × Masala Dosa (Large): ₹341\n**Total ₹341** · arrives in about 54 min · to 12 Test Street, Chennai\nReply **yes** to place the order.",
+        "Order placed ✅ Masala Junction 18, ₹341, arriving in about 54 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 105,
+      "text": "crab masala for me",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Bengaluru"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "latency_ms": 30,
+      "first_reply_ms": 30,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I can't order crab masala because of your shellfish allergy.\nSafe alternatives:\n1. Chettinad Chicken (Special) (₹343) from Chaat Hub 1\n2. Kung Pao Chicken (Special) (₹286) from Royal Co 19\n3. Chicken Kathi Roll (Regular) (₹92) from Urban Junction 109\nShould I add one of these?"
+      ]
+    },
+    {
+      "id": 106,
+      "text": "surprise me",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 15,
+      "first_reply_ms": 15,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "What would you like to eat? A dish, a cuisine or a budget is enough to start."
+      ]
+    },
+    {
+      "id": 107,
+      "text": "quick breakfast, 45 mins max",
+      "profile": {
+        "diet": "eggetarian",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 34,
+      "first_reply_ms": 26,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked Mysore Masala Dosa (Large) from Desi Kitchen 74.\n\n**Order preview: Desi Kitchen 74**\n• 1 × Mysore Masala Dosa (Large): ₹272\n**Total ₹272** · arrives in about 42 min · to 12 Test Street, Mumbai\nReply **yes** to place the order.",
+        "Order placed ✅ Desi Kitchen 74, ₹272, arriving in about 42 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 108,
+      "text": "mujhe halka khana chahiye, 400 se kam",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Delhi"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 34,
+      "first_reply_ms": 26,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "Dragon Express 9 se Jeera Rice cart mein daal diya.\n\n**Order preview: Dragon Express 9**\n• 1 × Jeera Rice: ₹341\n**Total ₹341** · arrives in about 34 min · to 12 Test Street, Delhi\nOrder kar doon? (**yes** bolein)",
+        "Order placed ✅ Dragon Express 9, ₹341, arriving in about 34 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 109,
+      "text": "I'd love a mutton biryani, budget is 500",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Chennai"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 34,
+      "first_reply_ms": 26,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked Mutton Biryani (Regular) from Grill Darbar 108.\n\n**Order preview: Grill Darbar 108**\n• 1 × Mutton Biryani (Regular): ₹228\n**Total ₹228** · arrives in about 54 min · to 12 Test Street, Chennai\nReply **yes** to place the order.",
+        "Order placed ✅ Grill Darbar 108, ₹228, arriving in about 54 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 110,
+      "text": "twelve masala dosas for the team meeting",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 37,
+      "first_reply_ms": 26,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I picked Masala Dosa (Combo) from Chaat Hub 1.\n\n**Order preview: Chaat Hub 1**\n• 12 × Masala Dosa (Combo): ₹4,116\n**Total ₹4,116** · arrives in about 39 min · to 12 Test Street, Bengaluru\nNote: this is above your default budget.\nThis is above ₹2,000, so I'll ask you to confirm twice.\nReply **yes** to place the order.",
+        "Just to be sure: this order is **₹4,116**, above ₹2,000. Reply **yes** once more to place it.",
+        "Order placed ✅ Chaat Hub 1, ₹4,116, arriving in about 39 min. I'll post updates here."
+      ]
+    },
+    {
+      "id": 111,
+      "text": "double that",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Pune"
+      },
+      "pass": true,
+      "unavailable_in_city": false,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 5,
+      "first_reply_ms": 5,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "Your cart is empty, so I'm not sure what to add. Which dish would you like 2 of?"
+      ]
+    },
+    {
+      "id": 112,
+      "text": "order from Chaat House 48 if they're good",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Mumbai"
+      },
+      "pass": true,
+      "unavailable_in_city": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 50,
+      "first_reply_ms": 32,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0,
+      "llm_fallback": false,
+      "transcript": [
+        "I couldn't find \"Chaat House 48\" near you. Here are some good options instead:\n1. Chettinad Chicken (Combo) (₹409) from Desi Kitchen 74\n2. Mutton Biryani (₹184) from Masala Cafe 68\n3. Chilli Paneer (₹228) from Chaat Darbar 92\nSay \"add the first one\" if you'd like it.",
+        "**Order preview: Desi Kitchen 74**\n• 1 × Chettinad Chicken (Combo): ₹409\n**Total ₹409** · arrives in about 47 min · to 12 Test Street, Mumbai\nReply **yes** to place the order.",
+        "Order placed ✅ Desi Kitchen 74, ₹409, arriving in about 47 min. I'll post updates here."
+      ]
+    }
+  ]
+}

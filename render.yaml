@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL # Neon or Supabase connection string (with sslmode=require)
+        sync: false
+      - key: GEMINI_API_KEY # or GROQ_API_KEY / OPENROUTER_API_KEY / ANTHROPIC_API_KEY
+        sync: false
